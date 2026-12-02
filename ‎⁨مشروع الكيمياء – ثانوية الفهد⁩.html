@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشروع الكيمياء – ثانوية الفهد</title>
+<style>
+:root{--bg:#070b1a;--card:#101830;--line:#24305a;--gold:#f5c76b;--teal:#3fe0c5;--tx:#e8ecff;--mut:#9aa6d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2a66 0,transparent 60%),radial-gradient(900px 500px at 0 30%,#0f3b4a 0,transparent 55%),var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.9}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#070b1ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav a{color:var(--tx);text-decoration:none;white-space:nowrap;padding:6px 14px;border-radius:99px;font-size:14px;border:1px solid var(--line)}
+nav a:hover{background:var(--gold);color:#222}
+section{max-width:1100px;margin:auto;padding:46px 16px}
+h2{font-size:28px;margin:0 0 6px;color:var(--gold)}h2+p{color:var(--mut);margin:0 0 22px}
+h3{color:var(--teal);margin:.2em 0}
+.hero{text-align:center;padding-top:50px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 16px;border-radius:99px;font-size:14px}
+.hero h1{font-size:clamp(32px,7vw,58px);margin:14px 0 6px;background:linear-gradient(90deg,var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.4}
+.hero p{color:var(--mut);max-width:640px;margin:auto}
+.atom{width:min(300px,70vw);margin:20px auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:linear-gradient(160deg,#141e3e,var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.card svg{width:100%;height:120px;margin-bottom:6px}
+.law{background:linear-gradient(120deg,#3b2f10,#0f3b3a);border:1px solid var(--gold);border-radius:18px;padding:18px;text-align:center;font-size:22px;margin:14px 0}
+.law b{color:var(--gold);font-size:30px;direction:ltr;display:block}
+/* player */
+.player{background:#0a1024;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stage{min-height:300px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;position:relative;overflow:hidden}
+.stage .t{font-size:24px;color:var(--gold);font-weight:700}.stage .cap{background:#000a;padding:8px 14px;border-radius:12px;max-width:560px}
+.stage>*{animation:in .8s both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.big{font-size:clamp(30px,8vw,56px);color:var(--teal);direction:ltr;font-weight:800}
+.bar{height:5px;background:#1a2447}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal))}
+.ctl{display:flex;gap:8px;padding:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;background:var(--gold);color:#222;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:700}
+button.g{background:#1a2447;color:var(--tx);border:1px solid var(--line)}
+.pl{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px}
+.pl button{text-align:right;background:var(--card);color:var(--tx);border:1px solid var(--line);font-weight:500}
+.pl button.on{border-color:var(--gold);color:var(--gold)}
+.pl h4{grid-column:1/-1;margin:8px 0 0;color:var(--teal)}
+.spin{animation:sp 8s linear infinite;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}
+.pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.15)}}
+/* table */
+.pt{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;direction:ltr;overflow-x:auto;min-width:640px}
+.ptw{overflow-x:auto;border-radius:12px;padding-bottom:6px}
+.el{aspect-ratio:1;border-radius:4px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#111;font-weight:700;line-height:1.1;min-width:32px;transition:.15s}
+.el small{font-size:8px;font-weight:400}.el:hover{transform:scale(1.35);z-index:2}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;font-size:13px}.leg span{padding:2px 10px;border-radius:99px;color:#111;cursor:pointer}
+.info{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin-top:12px}
+select,input{font:inherit;background:#0a1024;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px;width:100%}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:10px 0}
+.res{font-size:20px;color:var(--teal);direction:rtl}
+.ex{border-right:4px solid var(--gold);padding:6px 14px;background:#0e1630;border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px;text-align:center}th{color:var(--gold)}
+footer{text-align:center;color:var(--mut);padding:30px 14px;border-top:1px solid var(--line)}
+.team{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.team .card{text-align:center}.av{width:64px;height:64px;border-radius:50%;margin:0 auto 6px;background:linear-gradient(135deg,var(--gold),var(--teal));display:grid;place-items:center;color:#111;font-size:26px;font-weight:800}
+</style></head><body>
+<nav><a href="#home">الرئيسية</a><a href="#video">الفيديو</a><a href="#pt">الجدول الدوري</a><a href="#types">الفلزات واللافلزات</a><a href="#mole">المول</a><a href="#calc">حاسبة المول</a><a href="#team">فريق العمل</a></nav>
+
+<section class="hero" id="home">
+<span class="badge">ثانوية الفهد • الصف الثاني الثانوي • الفصل الدراسي الأول</span>
+<h1>مشروع الكيمياء<br>الجدول الدوري والمول</h1>
+<svg class="atom" viewBox="0 0 200 200"><g class="spin"><ellipse cx="100" cy="100" rx="90" ry="32" fill="none" stroke="#f5c76b" stroke-width="2"/><ellipse cx="100" cy="100" rx="90" ry="32" fill="none" stroke="#3fe0c5" stroke-width="2" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="90" ry="32" fill="none" stroke="#8aa2ff" stroke-width="2" transform="rotate(120 100 100)"/><circle cx="190" cy="100" r="6" fill="#f5c76b"/><circle cx="55" cy="22" r="6" fill="#3fe0c5"/><circle cx="55" cy="178" r="6" fill="#8aa2ff"/></g><circle class="pulse" cx="100" cy="100" r="14" fill="#ff7a7a" style="transform-origin:100px 100px"/></svg>
+<p>إشراف المعلم: <b style="color:var(--gold)">الأستاذ مبارك البلادي</b><br>موقع تفاعلي يشرح الجدول الدوري وأنواع العناصر والمول وحساباته مع فيديو شرح متحرك وحاسبة تعمل مباشرة.</p>
+</section>
+
+<section id="video"><h2>🎬 فيديو الشرح التفاعلي</h2><p>فيديو متحرك مع تعليق صوتي (اضغط تشغيل). اختر الدرس من القائمة تحت.</p>
+<div class="player"><div class="stage" id="stage"></div><div class="bar"><i id="pb"></i></div>
+<div class="ctl"><button id="pp">▶ تشغيل</button><button class="g" id="pv">⏮</button><button class="g" id="nx">⏭</button><label style="margin-inline-start:auto;font-size:14px"><input type="checkbox" id="vo" checked style="width:auto"> صوت</label><span id="tm" style="color:var(--mut);direction:ltr">0:00</span></div></div>
+<div class="pl" id="pl"></div></section>
+
+<section id="pt"><h2>🧪 الجدول الدوري</h2><p>اضغط على أي عنصر لتعرف نوعه وموقعه. الصفوف = الدورات، والأعمدة = المجموعات.</p>
+<div class="leg" id="leg"></div><div class="ptw"><div class="pt" id="ptg"></div></div><div class="info" id="info">اضغط على عنصر 👆</div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>مندليف</h3><p>رتّب العناصر حسب كتلتها الذرية وتنبأ بعناصر لم تكتشف بعد وترك لها فراغات.</p></div>
+<div class="card"><h3>موزلي</h3><p>رتّب العناصر حسب العدد الذري، وهذا هو الترتيب المعتمد حاليًا في الجدول الحديث.</p></div>
+<div class="card"><h3>الدورات والمجموعات</h3><p>7 دورات أفقية و18 مجموعة رأسية. عناصر المجموعة الواحدة تتشابه في خواصها لتشابه إلكترونات التكافؤ.</p></div>
+<div class="card"><h3>عائلات مهمة</h3><p>الفلزات القلوية (1)، القلوية الأرضية (2)، الهالوجينات (17)، الغازات النبيلة (18).</p></div></div></section>
+
+<section id="types"><h2>⚛️ الفلزات وأشباه الفلزات واللافلزات</h2><p>ثلاثة أنواع رئيسية للعناصر حسب موقعها وخواصها.</p>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 200 120"><rect x="30" y="50" width="140" height="40" rx="6" fill="#c9d1e6"/><rect x="30" y="50" width="140" height="12" rx="6" fill="#fff" opacity=".5"/><text x="100" y="30" fill="#f5c76b" text-anchor="middle" font-size="16">⚡ موصل</text></svg><h3>الفلزات</h3><p>لامعة، موصلة جيدة للحرارة والكهرباء، قابلة للطرق والسحب، صلبة عادة (عدا الزئبق سائل). تقع يسار الجدول وهي الأغلبية. مثل: Na, Fe, Cu, Al.</p></div>
+<div class="card"><svg viewBox="0 0 200 120"><rect x="40" y="40" width="120" height="50" rx="6" fill="#7e8aa8"/><path d="M40 40 L100 90 L160 40" fill="none" stroke="#f5c76b" stroke-width="3"/><text x="100" y="26" fill="#3fe0c5" text-anchor="middle" font-size="16">موصل جزئيًا</text></svg><h3>أشباه الفلزات</h3><p>خواص بين الفلزات واللافلزات، أشباه موصلات تستخدم في الرقائق الإلكترونية والخلايا الشمسية. تقع على الخط المتدرج. مثل: Si, Ge, B, As.</p></div>
+<div class="card"><svg viewBox="0 0 200 120"><circle cx="70" cy="70" r="26" fill="#f5e26b"/><circle cx="130" cy="60" r="18" fill="#6bd4f5" opacity=".8"/><text x="100" y="22" fill="#ff7a7a" text-anchor="middle" font-size="16">عازل</text></svg><h3>اللافلزات</h3><p>غير لامعة، رديئة التوصيل، هشة إذا كانت صلبة، وبعضها غازات. تقع يمين الجدول (وH). مثل: O, N, S, Cl, C.</p></div>
+</div></section>
+
+<section id="mole"><h2>⚖️ المول</h2><p>وحدة العد في الكيمياء، لأن الذرات صغيرة جدًا فلا نعدّها واحدة واحدة.</p>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 200 120"><text x="100" y="70" text-anchor="middle" fill="#3fe0c5" font-size="30" font-weight="800">6.02×10²³</text><text x="100" y="100" text-anchor="middle" fill="#9aa6d0" font-size="13">عدد أفوجادرو</text></svg><h3>ما هو المول؟</h3><p>المول الواحد = 6.02 × 10²³ جسيم (ذرة أو جزيء أو أيون). مثل الدرزن = 12، لكن للجسيمات.</p></div>
+<div class="card"><svg viewBox="0 0 200 120"><line x1="100" y1="30" x2="100" y2="100" stroke="#f5c76b" stroke-width="4"/><line x1="30" y1="45" x2="170" y2="45" stroke="#f5c76b" stroke-width="4"/><rect x="38" y="48" width="50" height="30" fill="#3fe0c5"/><rect x="112" y="48" width="50" height="30" fill="#8aa2ff"/><text x="63" y="68" text-anchor="middle" font-size="12" fill="#111">H₂O</text><text x="137" y="68" text-anchor="middle" font-size="12" fill="#111">18 g</text></svg><h3>الكتلة المولية (M)</h3><p>كتلة مول واحد من المادة بالجرام، وتساوي مجموع الكتل الذرية. مثال: H₂O = 2×1 + 16 = 18 g/mol.</p></div>
+<div class="card"><svg viewBox="0 0 200 120"><text x="100" y="50" text-anchor="middle" fill="#f5c76b" font-size="14">كتلة ⇄ مولات ⇄ عدد جسيمات</text><path d="M30 80h140" stroke="#3fe0c5" stroke-width="3"/><path d="M160 72l10 8-10 8M40 72l-10 8 10 8" fill="none" stroke="#3fe0c5" stroke-width="3"/></svg><h3>التحويلات</h3><p>نحوّل بين الكتلة والمولات وعدد الجسيمات بقانونين بسيطين (تحت).</p></div></div>
+<div class="law">قانون المول<b>n = m ÷ M</b>عدد المولات = الكتلة (g) ÷ الكتلة المولية (g/mol)<b style="font-size:22px">N = n × 6.02×10²³</b></div>
+<div class="ex"><b>مثال محلول:</b> كم مولًا في 36 g من الماء H₂O؟<br>M = 18 ← n = 36 ÷ 18 = <b style="color:var(--gold)">2 مول</b>. وعدد الجزيئات = 2 × 6.02×10²³ = 1.204×10²⁴ جزيء.</div>
+<table><tr><th>المادة</th><th>الصيغة</th><th>الكتلة المولية</th></tr><tr><td>ماء</td><td>H₂O</td><td>18</td></tr><tr><td>ثاني أكسيد الكربون</td><td>CO₂</td><td>44</td></tr><tr><td>كلوريد الصوديوم</td><td>NaCl</td><td>58.5</td></tr><tr><td>الميثان</td><td>CH₄</td><td>16</td></tr></table></section>
+
+<section id="calc"><h2>🧮 حاسبة المول</h2><p>اختر المادة وأدخل الكتلة وشوف النتيجة مباشرة.</p>
+<div class="card"><div class="row"><select id="sub"></select><input id="mass" type="number" value="36" placeholder="الكتلة بالجرام"></div>
+<div class="res" id="out"></div></div></section>
+
+<section id="team"><h2>👥 القائمون على المشروع</h2><p>تحت إشراف الأستاذ مبارك البلادي – ثانوية الفهد</p>
+<div class="team"><div class="card"><div class="av">م</div><b>مهند صلاح النعماني</b></div><div class="card"><div class="av">أ</div><b>أحمد عبدالحميد المناوي</b></div><div class="card"><div class="av">ع</div><b>عبدالعزيز الحساوي</b></div><div class="card"><div class="av">ز</div><b>زين الدين الشمري</b></div></div></section>
+<footer>ثانوية الفهد • مشروع الكيمياء • الصف الثاني الثانوي – الفصل الأول</footer>
+
+<script>
+const S="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const C={alk:["فلز قلوي","#ff8a7a"],ae:["فلز قلوي أرضي","#ffc27a"],tr:["فلز انتقالي","#f5e26b"],pt:["فلز ضعيف","#b4e07a"],md:["شبه فلز","#5be0b4"],nm:["لافلز","#6bd4f5"],hal:["هالوجين","#8aa2ff"],ng:["غاز نبيل","#c79bff"],la:["لانثانيدات","#ff9be0"],ac:["أكتينيدات","#ff7ab0"]};
+const inr=(z,a)=>a.includes(z);
+function cat(z){if(inr(z,[1,6,7,8,15,16,34]))return"nm";if(inr(z,[9,17,35,53,85,117]))return"hal";if(inr(z,[2,10,18,36,54,86,118]))return"ng";if(inr(z,[5,14,32,33,51,52]))return"md";if(inr(z,[3,11,19,37,55,87]))return"alk";if(inr(z,[4,12,20,38,56,88]))return"ae";if(z>=57&&z<=71)return"la";if(z>=89&&z<=103)return"ac";if((z>=21&&z<=30)||(z>=39&&z<=48)||(z>=72&&z<=80)||(z>=104&&z<=112))return"tr";return"pt"}
+function pos(z){if(z==1)return[1,1];if(z==2)return[1,18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=71)return[8,z-54];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=103)return[9,z-86];return[7,z-100]}
+const g=document.getElementById("ptg"),info=document.getElementById("info");
+S.forEach((s,i)=>{const z=i+1,[r,c]=pos(z),k=cat(z),d=document.createElement("div");d.className="el";d.style.cssText=`grid-row:${r};grid-column:${c};background:${C[k][1]}`;d.innerHTML=`<small>${z}</small>${s}`;d.dataset.k=k;d.onclick=()=>{const pr=z<=2?1:z<=10?2:z<=18?3:z<=36?4:z<=54?5:z<=86?6:7;info.innerHTML=`<b style="font-size:22px;color:var(--gold)">${s}</b> — العدد الذري ${z} • النوع: ${C[k][0]} • الدورة ${pr}`};g.appendChild(d)});
+const leg=document.getElementById("leg");Object.entries(C).forEach(([k,v])=>{const e=document.createElement("span");e.style.background=v[1];e.textContent=v[0];e.onclick=()=>[...g.children].forEach(x=>x.style.opacity=x.dataset.k==k?1:.18);leg.appendChild(e)});
+const all=document.createElement("span");all.textContent="الكل";all.style.background="#fff";all.onclick=()=>[...g.children].forEach(x=>x.style.opacity=1);leg.appendChild(all);
+// calculator
+const M={"ماء H₂O":18,"ثاني أكسيد الكربون CO₂":44,"كلوريد الصوديوم NaCl":58.5,"الميثان CH₄":16,"الأكسجين O₂":32,"الهيدروجين H₂":2,"الأمونيا NH₃":17,"الجلوكوز C₆H₁₂O₆":180,"الحديد Fe":55.8,"الكربون C":12};
+const sub=document.getElementById("sub"),mass=document.getElementById("mass"),out=document.getElementById("out");
+Object.keys(M).forEach(k=>sub.add(new Option(k+" (M="+M[k]+")",k)));
+function calc(){const m=+mass.value,n=m/M[sub.value];out.innerHTML=isNaN(n)?"":`n = ${m} ÷ ${M[sub.value]} = <b>${+n.toFixed(3)} مول</b><br>عدد الجسيمات = ${(n*6.022).toPrecision(4)} × 10²³`}
+sub.onchange=mass.oninput=calc;calc();
+// video
+const sc=[
+{t:"مرحبًا بكم 👋",c:"مشروع الكيمياء – ثانوية الفهد، إشراف الأستاذ مبارك البلادي.",h:'<svg width="150" viewBox="0 0 200 200"><g class="spin"><ellipse cx="100" cy="100" rx="90" ry="32" fill="none" stroke="#f5c76b" stroke-width="3"/><ellipse cx="100" cy="100" rx="90" ry="32" fill="none" stroke="#3fe0c5" stroke-width="3" transform="rotate(60 100 100)"/><circle cx="190" cy="100" r="7" fill="#f5c76b"/></g><circle class="pulse" cx="100" cy="100" r="14" fill="#ff7a7a" style="transform-origin:100px 100px"/></svg>'},
+{t:"الجدول الدوري",c:"رُتبت العناصر حسب العدد الذري في 7 دورات و18 مجموعة، والعناصر في المجموعة الواحدة تتشابه في الخواص.",h:()=>'<div style="display:grid;grid-template-columns:repeat(18,12px);gap:2px;direction:ltr">'+Array.from({length:72},(_,i)=>`<i style="width:12px;height:12px;border-radius:2px;background:${Object.values(C)[i%10][1]};animation:in .5s ${i*.03}s both"></i>`).join("")+"</div>"},
+{t:"أنواع العناصر",c:"فلزات لامعة وموصلة، لافلزات رديئة التوصيل، وأشباه فلزات في الوسط تُستخدم في الرقائق الإلكترونية.",h:'<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><b style="background:#f5e26b;color:#111;padding:14px;border-radius:12px">🔩 فلزات</b><b style="background:#5be0b4;color:#111;padding:14px;border-radius:12px">💻 أشباه فلزات</b><b style="background:#6bd4f5;color:#111;padding:14px;border-radius:12px">🫧 لافلزات</b></div>'},
+{t:"ما هو المول؟",c:"المول وحدة عد، والمول الواحد يحتوي 6.02 ضرب 10 أس 23 جسيم، وهذا يسمى عدد أفوجادرو.",h:'<div class="big pulse">6.02×10²³</div>'},
+{t:"الكتلة المولية",c:"الكتلة المولية هي كتلة مول واحد بالجرام. الماء: 2 ضرب 1 زائد 16 يساوي 18 جرام لكل مول.",h:'<div class="big" style="font-size:34px">H₂O = 2(1) + 16 = 18</div>'},
+{t:"قانون المول",c:"عدد المولات يساوي الكتلة مقسومة على الكتلة المولية. مثال: 36 جرام ماء تساوي 36 قسمة 18، يعني مولين.",h:'<div class="big">n = m ÷ M</div><div style="color:var(--gold);font-size:22px;direction:ltr">36 ÷ 18 = 2 mol ✔</div>'}];
+const L=[["الجدول الدوري",[0,1,2]],["المول وحساباته",[3,4,5]]];
+const pls=document.getElementById("pl");let cur=0,t0=0,play=false,timer,D=9000,el=0;
+L.forEach(([h,ids])=>{pls.insertAdjacentHTML("beforeend",`<h4>📚 قائمة: ${h}</h4>`);ids.forEach(i=>{const b=document.createElement("button");b.textContent=`${i+1}. ${sc[i].t}`;b.dataset.i=i;b.onclick=()=>{go(i);start()};pls.appendChild(b)})});
+function go(i){cur=(i+sc.length)%sc.length;el=0;const s=sc[cur];stage.innerHTML=`<div class="t">${s.t}</div><div>${typeof s.h=="function"?s.h():s.h}</div><div class="cap">${s.c}</div>`;[...pls.querySelectorAll("button")].forEach(b=>b.classList.toggle("on",b.dataset.i==cur));if(play&&vo.checked&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.c);u.lang="ar-SA";u.rate=.95;speechSynthesis.speak(u)}}
+function tick(){el+=100;pb.style.width=(el/D*100)+"%";const tot=(cur*D+el)/1000|0;tm.textContent=Math.floor(tot/60)+":"+String(tot%60).padStart(2,"0");if(el>=D)go(cur+1)}
+function start(){play=true;pp.textContent="⏸ إيقاف";clearInterval(timer);go(cur);timer=setInterval(tick,100)}
+function stop(){play=false;pp.textContent="▶ تشغيل";clearInterval(timer);window.speechSynthesis&&speechSynthesis.cancel()}
+pp.onclick=()=>play?stop():start();nx.onclick=()=>go(cur+1);pv.onclick=()=>go(cur-1);go(0);
+</script></body></html>
